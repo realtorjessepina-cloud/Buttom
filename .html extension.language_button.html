@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Language Selector</title>
+    <style>
+        /* CSS for Button Styling (Optional but recommended) */
+        .language-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .language-button:hover {
+            background-color: #0056b3;
+        }
+
+        #content {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="langButton" class="language-button" onclick="changeLanguage()">
+        Change Language (ES)
+    </button>
+
+    <div id="content">
+        Hello! This is the default text in English.
+    </div>
+
+    <script>
+        // JavaScript for Functionality
+        function changeLanguage() {
+            const button = document.getElementById('langButton');
+            const content = document.getElementById('content');
+            
+            // Check the current text of the button to decide the next language
+            if (button.innerText.includes('(ES)')) {
+                // Switch to Spanish
+                button.innerText = "Cambiar Idioma (EN)";
+                content.innerText = "¡Hola! Este es el texto de ejemplo en español.";
+                document.documentElement.lang = "es"; // Update HTML language attribute
+            } else {
+                // Switch back to English
+                button.innerText = "Change Language (ES)";
+                content.innerText = "Hello! This is the default text in English.";
+                document.documentElement.lang = "en"; // Update HTML language attribute
+            }
+        }
+    </script>
+
+</body>
+</html>
